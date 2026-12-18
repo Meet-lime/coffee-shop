@@ -39,7 +39,7 @@ export class CoffeeMenu {
   orderTotal(ids: number[]): number {
     return orderTotal(this.#items, ids)
   }
-  count(): number {
+    count(): number {
     return this.#items.length
   }
 
