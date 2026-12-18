@@ -1,15 +1,15 @@
-
 {
   "name": "coffee-shop",
   "version": "1.0.0",
   "description": "Coffee Shop TypeScript project",
   "private": true,
+  "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "start": "tsx src/app.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.8",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }
