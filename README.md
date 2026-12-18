@@ -4,4 +4,4 @@
 author: ธนภณ สมจิตร
 
 คำอธิบาย: แสดงเมนูกาแฟต่างๆ
-how to start: npm install & npm run satrt
+how to start: `npm install` then `npm start`

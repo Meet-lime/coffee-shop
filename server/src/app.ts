@@ -60,6 +60,8 @@ export const app = new Hono()
       typeof body.name !== 'string' ||
       body.name.trim() === '' ||
       typeof body.price !== 'number' ||
+      !Number.isFinite(body.price) ||
+      body.price < 0 ||
       !['hot', 'iced', 'frappe'].includes(body.type ?? '')
     ) {
       return c.json({ error: 'name, numeric price, and valid type are required' }, 400)
@@ -70,8 +72,8 @@ export const app = new Hono()
       name: body.name,
       price: body.price,
       type: body.type as CoffeeType,
-      description: body.description ?? '',
-      available: body.available ?? true,
+      description: typeof body.description === 'string' ? body.description : '',
+      available: typeof body.available === 'boolean' ? body.available : true,
     }
 
     coffees.push(newCoffee)
@@ -87,9 +89,34 @@ export const app = new Hono()
 
     const body = await c.req.json<Partial<Coffee>>()
 
-    if (body.name !== undefined) coffee.name = body.name
+    if (
+      body.name !== undefined &&
+      (typeof body.name !== 'string' || body.name.trim() === '')
+    ) {
+      return c.json({ error: 'name must be a non-empty string' }, 400)
+    }
+    if (
+      body.price !== undefined &&
+      (typeof body.price !== 'number' || !Number.isFinite(body.price) || body.price < 0)
+    ) {
+      return c.json({ error: 'price must be a non-negative number' }, 400)
+    }
+    if (
+      body.type !== undefined &&
+      !['hot', 'iced', 'frappe'].includes(body.type)
+    ) {
+      return c.json({ error: 'type must be hot, iced, or frappe' }, 400)
+    }
+    if (body.description !== undefined && typeof body.description !== 'string') {
+      return c.json({ error: 'description must be a string' }, 400)
+    }
+    if (body.available !== undefined && typeof body.available !== 'boolean') {
+      return c.json({ error: 'available must be a boolean' }, 400)
+    }
+
+    if (body.name !== undefined) coffee.name = body.name.trim()
     if (body.price !== undefined) coffee.price = body.price
-    if (body.type !== undefined) coffee.type = body.type
+    if (body.type !== undefined) coffee.type = body.type as CoffeeType
     if (body.description !== undefined) coffee.description = body.description
     if (body.available !== undefined) coffee.available = body.available
 
