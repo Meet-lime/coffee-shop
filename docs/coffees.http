@@ -46,3 +46,11 @@ DELETE {{baseUrl}}/api/coffees/3
 
 ### Delete a missing coffee (404)
 DELETE {{baseUrl}}/api/coffees/999
+
+### Lab 5 - Update coffee availability
+PATCH http://localhost:8081/api/coffees/1
+Content-Type: application/json
+
+{
+  "available": false
+}
